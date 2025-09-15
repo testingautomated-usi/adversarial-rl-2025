@@ -1,0 +1,23 @@
+import highway_env
+from exec_functions.retrain_agent_1 import retrain_agent_1
+from utils.my_utils import callback_function_multi, save_info_executions_2
+import utils.register
+
+from config_highway import config_11, config_rt, config_ma_2, number_of_episodes, e, model, maxlen_queue, repetitions, option, best_ego, best_adv, factor
+
+
+import datetime, os
+
+folder_name = '/home/andrea/adversarial_agent/code/output/highway_sc3'
+file_name = 'hw_sc3_retrain_agent_1_' + datetime.datetime.now().strftime('%Y-%m-%d_%H-%M-%S') + '.csv'
+save_file_name = os.path.join(folder_name, file_name)
+
+
+for i in range(repetitions):
+        
+    ego_file = best_ego[0]
+    adv_file = best_adv[0]
+    print('ego: ', ego_file)
+    print('adv: ', adv_file)
+    ego_adv_crashes, ego_crashes, adv_crashes, episode, directory, file_name, final_success_rate, mean_success_rate, crashed, final_episode  = retrain_agent_1(ego_file, adv_file, e, ego_config=config_rt, adversaril_config= config_ma_2, model_json_file=model, number_of_episodes=number_of_episodes, callback_fn=callback_function_multi, maxlen_queue=maxlen_queue,option=option, factor = factor)
+    save_info_executions_2(save_file_name, ego_file, i, directory, ego_adv_crashes, ego_crashes, adv_crashes,episode, final_success_rate, mean_success_rate, adv_file)

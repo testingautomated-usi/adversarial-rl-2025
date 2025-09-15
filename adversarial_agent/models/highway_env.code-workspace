@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "../../../../opt/anaconda3/envs/gym-rl-updated/lib/python3.9/site-packages/highway_env"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {}
+}
